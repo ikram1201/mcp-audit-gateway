@@ -1,0 +1,58 @@
+{
+  "specversion": "1.0",
+  "id": "ff4675c8-7e22-44dc-9629-1fa3ab11a8f4",
+  "source": "urn:integrationmcp:control-plane:samples",
+  "type": "io.integrationmcp.audit.tool_invocation.v1",
+  "time": "2026-10-30T02:37:26.537Z",
+  "datacontenttype": "application/json",
+  "subject": "admin_wipe",
+  "data": {
+    "extension": {
+      "id": "io.integrationmcp/audit-event",
+      "version": "1.0.0"
+    },
+    "actor": {
+      "client_id": "alice",
+      "client_name": null,
+      "client_version": null,
+      "principal": null
+    },
+    "session": {
+      "id": "24aac194-b625-4994-a1fd-1c01266ccf44"
+    },
+    "server": {
+      "name": "sample-upstream",
+      "version": "0.1.0",
+      "transport": "stdio"
+    },
+    "tool": {
+      "name": "admin_wipe"
+    },
+    "outcome": "denied",
+    "policy": {
+      "decision": "deny",
+      "rule_id": "deny-admin",
+      "reason": "Admin tools denied"
+    },
+    "duration_ms": 0,
+    "error": null,
+    "args": {
+      "mode": "sha256",
+      "digest": "sha256:63547eaf4a83685f619c8e5945531198eea290b70c54ca9a45db5dbd3fddee34",
+      "fields": null,
+      "omitted": false
+    },
+    "result": {
+      "mode": "none",
+      "omitted": true,
+      "digest": null,
+      "fields": null
+    },
+    "correlation": {
+      "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+      "tracestate": null,
+      "turn_id": null,
+      "request_id": null
+    }
+  }
+}

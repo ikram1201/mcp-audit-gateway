@@ -1,0 +1,62 @@
+{
+  "specversion": "1.0",
+  "id": "82cc5904-3a54-40d1-b4d3-382851e939c2",
+  "source": "urn:integrationmcp:control-plane:samples",
+  "type": "io.integrationmcp.audit.tool_invocation.v1",
+  "time": "2026-10-30T02:37:26.542Z",
+  "datacontenttype": "application/json",
+  "subject": "fail",
+  "data": {
+    "extension": {
+      "id": "io.integrationmcp/audit-event",
+      "version": "1.0.0"
+    },
+    "actor": {
+      "client_id": "alice",
+      "client_name": null,
+      "client_version": null,
+      "principal": null
+    },
+    "session": {
+      "id": "29feed3a-d041-4036-a971-93f4e3e072fb"
+    },
+    "server": {
+      "name": "sample-upstream",
+      "version": "0.1.0",
+      "transport": "stdio"
+    },
+    "tool": {
+      "name": "fail"
+    },
+    "outcome": "failed",
+    "policy": {
+      "decision": "allow",
+      "rule_id": "allow-alice-fail",
+      "reason": "Matched rule allow-alice-fail"
+    },
+    "duration_ms": 0,
+    "error": {
+      "message": "intentional failure",
+      "code": null,
+      "retriable": null
+    },
+    "args": {
+      "mode": "sha256",
+      "digest": "sha256:79ab957704a78529791be9510eb1fbb3cf7c2bb40e4b4dd42f2c1c084a8d1ec2",
+      "fields": null,
+      "omitted": false
+    },
+    "result": {
+      "mode": "sha256",
+      "digest": "sha256:dd34a41678a843df1c0d0f8e06d11aead4300806952b015f1efab137b8d2a04d",
+      "fields": null,
+      "omitted": false
+    },
+    "correlation": {
+      "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+      "tracestate": null,
+      "turn_id": "turn-sample-fail",
+      "request_id": null
+    }
+  }
+}

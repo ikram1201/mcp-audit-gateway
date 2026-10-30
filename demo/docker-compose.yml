@@ -1,0 +1,24 @@
+services:
+  collector:
+    image: node:22-bookworm-slim
+    working_dir: /app
+    volumes:
+      - ./collector.js:/app/collector.js:ro
+      - ../tmp/demo-events:/data
+    command: ["node", "collector.js"]
+    ports:
+      - "8089:8089"
+
+  gateway:
+    build:
+      context: ..
+      dockerfile: demo/Dockerfile
+    environment:
+      NODE_ENV: production
+    volumes:
+      - ../examples/config.demo.docker.yaml:/app/examples/config.demo.yaml:ro
+      - ../tmp/demo-audit:/app/tmp
+    ports:
+      - "3100:3100"
+    depends_on:
+      - collector

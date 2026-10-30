@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://integrationmcp.io/schemas/audit-event/v1.json",
+  "title": "MCP Tool Invocation Audit Event v1",
+  "description": "CloudEvents 1.0 envelope carrying a SIEM-friendly MCP tool-invocation audit record. Extension id: io.integrationmcp/audit-event. Maps to OCSF API Activity (class_uid 6003) and ECS event/user/service fields (see docs/audit-event-spec.md).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "specversion",
+    "id",
+    "source",
+    "type",
+    "time",
+    "datacontenttype",
+    "data"
+  ],
+  "properties": {
+    "specversion": {
+      "const": "1.0",
+      "description": "CloudEvents specification version."
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique event id (UUID recommended)."
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "description": "CloudEvents source URI identifying the emitting control plane instance."
+    },
+    "type": {
+      "const": "io.integrationmcp.audit.tool_invocation.v1",
+      "description": "CloudEvents type for MCP tool-invocation audit records."
+    },
+    "time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "RFC 3339 UTC timestamp when the invocation completed (or was denied)."
+    },
+    "datacontenttype": {
+      "const": "application/json"
+    },
+    "subject": {
+      "type": "string",
+      "description": "Optional CloudEvents subject (typically tool name)."
+    },
+    "data": {
+      "$ref": "#/$defs/AuditData"
+    }
+  },
+  "$defs": {
+    "AuditData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "extension",
+        "actor",
+        "session",
+        "server",
+        "tool",
+        "outcome",
+        "policy",
+        "duration_ms",
+        "args",
+        "result",
+        "correlation"
+      ],
+      "properties": {
+        "extension": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "version"],
+          "properties": {
+            "id": {
+              "const": "io.integrationmcp/audit-event",
+              "description": "Reverse-DNS MCP extension identifier."
+            },
+            "version": {
+              "type": "string",
+              "const": "1.0.0"
+            }
+          }
+        },
+        "actor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["client_id"],
+          "properties": {
+            "client_id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Stable client identity used for policy (header, token subject, or configured default)."
+            },
+            "client_name": { "type": ["string", "null"] },
+            "client_version": { "type": ["string", "null"] },
+            "principal": {
+              "type": ["string", "null"],
+              "description": "Optional end-user or service principal when known."
+            }
+          }
+        },
+        "session": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id"],
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "MCP session id when present; otherwise a gateway-generated correlation id."
+            }
+          }
+        },
+        "server": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name"],
+          "properties": {
+            "name": { "type": "string" },
+            "version": { "type": ["string", "null"] },
+            "transport": {
+              "type": "string",
+              "enum": ["stdio", "streamable-http", "sse", "unknown"]
+            }
+          }
+        },
+        "tool": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name"],
+          "properties": {
+            "name": { "type": "string" }
+          }
+        },
+        "outcome": {
+          "type": "string",
+          "enum": ["completed", "denied", "failed"],
+          "description": "completed = upstream call succeeded; denied = policy blocked; failed = error before/during upstream call."
+        },
+        "policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["decision"],
+          "properties": {
+            "decision": {
+              "type": "string",
+              "enum": ["allow", "deny"]
+            },
+            "rule_id": { "type": ["string", "null"] },
+            "reason": { "type": ["string", "null"] }
+          }
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "error": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["message"],
+              "properties": {
+                "code": { "type": ["string", "number", "null"] },
+                "message": { "type": "string" },
+                "retriable": { "type": ["boolean", "null"] }
+              }
+            }
+          ]
+        },
+        "args": { "$ref": "#/$defs/RedactedPayload" },
+        "result": { "$ref": "#/$defs/RedactedPayload" },
+        "correlation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "traceparent": {
+              "type": ["string", "null"],
+              "description": "W3C traceparent from request _meta (SEP-414)."
+            },
+            "tracestate": { "type": ["string", "null"] },
+            "turn_id": {
+              "type": ["string", "null"],
+              "description": "Optional AI turn / invocation id (compatible with SEP-2817-style context)."
+            },
+            "request_id": { "type": ["string", "null"] }
+          }
+        }
+      }
+    },
+    "RedactedPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["none", "sha256", "allowlist"],
+          "description": "none = omit content; sha256 = content digest only; allowlist = selected fields only. Raw payloads MUST NOT be emitted by default."
+        },
+        "digest": {
+          "type": ["string", "null"],
+          "description": "sha256:<hex> of canonical JSON when mode is sha256."
+        },
+        "fields": {
+          "type": ["object", "null"],
+          "description": "Allowlisted field subset when mode is allowlist."
+        },
+        "omitted": {
+          "type": "boolean",
+          "description": "True when content was intentionally not included."
+        }
+      }
+    }
+  }
+}

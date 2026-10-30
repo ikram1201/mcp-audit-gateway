@@ -1,0 +1,58 @@
+{
+  "specversion": "1.0",
+  "id": "befd5ed3-edaa-4ea9-9f12-371f7e5d1c75",
+  "source": "urn:integrationmcp:control-plane:samples",
+  "type": "io.integrationmcp.audit.tool_invocation.v1",
+  "time": "2026-10-30T02:37:26.535Z",
+  "datacontenttype": "application/json",
+  "subject": "echo",
+  "data": {
+    "extension": {
+      "id": "io.integrationmcp/audit-event",
+      "version": "1.0.0"
+    },
+    "actor": {
+      "client_id": "alice",
+      "client_name": null,
+      "client_version": null,
+      "principal": null
+    },
+    "session": {
+      "id": "587b3db1-2c57-4819-be87-24dd9973c635"
+    },
+    "server": {
+      "name": "sample-upstream",
+      "version": "0.1.0",
+      "transport": "stdio"
+    },
+    "tool": {
+      "name": "echo"
+    },
+    "outcome": "completed",
+    "policy": {
+      "decision": "allow",
+      "rule_id": "allow-alice-echo",
+      "reason": "Demo allow"
+    },
+    "duration_ms": 2,
+    "error": null,
+    "args": {
+      "mode": "sha256",
+      "digest": "sha256:e4e75b4afc422c47e49b744069188ce7f2a1f30488b63d0029408a9b7321b2e4",
+      "fields": null,
+      "omitted": false
+    },
+    "result": {
+      "mode": "sha256",
+      "digest": "sha256:753a639e92ca641816f64b9171019093f8606fde2ee8882d4a3d95e2a47ec0d1",
+      "fields": null,
+      "omitted": false
+    },
+    "correlation": {
+      "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+      "tracestate": null,
+      "turn_id": "turn-sample-1",
+      "request_id": null
+    }
+  }
+}

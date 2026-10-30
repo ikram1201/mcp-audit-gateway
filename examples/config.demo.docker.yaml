@@ -1,0 +1,46 @@
+server:
+  host: 0.0.0.0
+  port: 3100
+  path: /mcp
+
+identity:
+  clientIdHeader: x-mcp-client-id
+  defaultClientId: anonymous
+
+upstream:
+  transport: stdio
+  command: npx
+  args: ["tsx", "examples/upstream/sample-server.ts"]
+
+policy:
+  defaultEffect: deny
+  rules:
+    - id: allow-demo-echo
+      client: demo-client
+      tool: echo
+      effect: allow
+    - id: allow-demo-fail
+      client: demo-client
+      tool: fail
+      effect: allow
+    - id: allow-demo-secret
+      client: demo-client
+      tool: secret_lookup
+      effect: allow
+    - id: deny-admin
+      client: "*"
+      tool: admin_wipe
+      effect: deny
+      reason: admin_wipe is restricted
+
+audit:
+  source: urn:integrationmcp:control-plane:demo
+  failureMode: fail-open
+  redaction:
+    mode: sha256
+  sinks:
+    stdout: true
+    file:
+      path: ./tmp/audit.jsonl
+    webhook:
+      url: http://collector:8089/

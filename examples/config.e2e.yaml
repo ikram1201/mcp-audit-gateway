@@ -1,0 +1,45 @@
+server:
+  host: 127.0.0.1
+  port: 0
+  path: /mcp
+
+identity:
+  clientIdHeader: x-mcp-client-id
+  defaultClientId: anonymous
+
+upstream:
+  transport: stdio
+  command: npx
+  args: ["tsx", "examples/upstream/sample-server.ts"]
+
+policy:
+  defaultEffect: deny
+  rules:
+    - id: allow-alice-echo
+      client: alice
+      tool: echo
+      effect: allow
+    - id: allow-alice-fail
+      client: alice
+      tool: fail
+      effect: allow
+    - id: allow-alice-secret
+      client: alice
+      tool: secret_lookup
+      effect: allow
+      reason: Allowlisted fields only
+    - id: deny-admin
+      client: "*"
+      tool: admin_*
+      effect: deny
+      reason: Admin tools denied
+
+audit:
+  source: urn:integrationmcp:control-plane:e2e
+  bufferSize: 100
+  failureMode: fail-open
+  redaction:
+    mode: allowlist
+    allowlist: ["customer_id", "message"]
+  sinks:
+    stdout: false

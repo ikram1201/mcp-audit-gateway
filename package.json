@@ -1,0 +1,64 @@
+{
+  "name": "integration-mcp-control-plane",
+  "version": "0.1.0",
+  "description": "MCP gateway with allow/deny tool policy and standardized SIEM-friendly audit events for tool invocations. Reference implementation for the proposed MCP Extensions Track SEP: Standardized Audit Event Extension for MCP Tool Invocations.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "mcp-control-plane": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./schema/audit-event-v1.json": "./schema/audit-event-v1.json"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist",
+    "lint": "tsc -p tsconfig.eslint.json --noEmit && eslint src tests examples --max-warnings 0",
+    "typecheck": "tsc -p tsconfig.eslint.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "start": "node dist/cli.js",
+    "demo:upstream": "tsx examples/upstream/sample-server.ts",
+    "demo:gateway": "tsx src/cli.ts --config examples/config.demo.yaml",
+    "demo:client": "tsx examples/demo-client.ts",
+    "demo": "bash demo/run-demo.sh",
+    "prepare": "npm run build",
+    "capture:samples": "tsx scripts/capture-sample-events.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "audit",
+    "siem",
+    "gateway",
+    "control-plane",
+    "compliance"
+  ],
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "express": "^5.2.1",
+    "yaml": "^2.7.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.13.0",
+    "@typescript-eslint/eslint-plugin": "^8.24.0",
+    "@typescript-eslint/parser": "^8.24.0",
+    "eslint": "^9.20.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
