@@ -117,7 +117,7 @@ When the inbound `tools/call` params include `_meta.traceparent`, the audit even
 | `actor.*` | `user.*` / `client.*` |
 | `server.name` | `service.name` |
 | `tool.name` | `event.action` |
-| `outcome` | `event.outcome` (`success`/`failure`/`blocked`) |
+| `outcome` | `event.outcome` (ECS allows only `success`, `failure`, `unknown`) and `event.type`: `completed` → `success`; `failed` → `failure`; `denied` → `failure` with `event.type: denied` |
 | `correlation.traceparent` | `trace.id` / `span.id` (parsed) |
 
 ## 7. Security considerations
